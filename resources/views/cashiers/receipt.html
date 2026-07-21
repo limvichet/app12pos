@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS Receipt</title>
+    <style>
+
+
+
+        /* 58mm Thermal Printer Width Container */
+        .receipt-container {
+            box-sizing: border-box;
+            width: 58mm;
+            background: #fff;
+            margin: 0 auto;
+            padding: 2mm;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            font-size: 11px;
+            font-family: 'Courier New', Courier, monospace; /* Clean, typical receipt font */
+        }
+
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .bold { font-weight: bold; }
+
+        .header h1 {
+            font-size: 1.2em;
+            margin-bottom: 12px;
+        }
+
+        /* .header p {
+            font-size: 11px;
+            margin-bottom: 8px;
+        } */
+
+        .divider {
+            border-top: 1px dashed #000;
+            margin: 8px 0;
+        }
+
+        .contact-info {
+            font-size: 1em;
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+
+        /* Table styles tweaked for tiny 58mm viewport */
+        .receipt-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 5px;
+        }
+
+        .receipt-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            padding: 4px 1px;
+            font-size: .9em;
+        }
+
+        .receipt-table td {
+            padding: 5px 2px;
+            vertical-align: top;
+            font-size: .9em;
+            word-break: break-all;
+        }
+
+        .totals-section {
+            background-color: #f2f2f2;
+            padding: 6px 4px;
+            margin-top: 5px;
+        }
+
+        .totals-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 4px;
+            font-size: 10px;
+        }
+
+        .totals-row span {
+            width: 50px;
+            text-align: right;
+        }
+
+        .grand-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 5px;
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 15px;
+            line-height: 1.3;
+            font-size: 1em;
+        }
+
+        .footer .serial-date {
+            margin-top: 15px;
+            font-size: .7em;
+        }
+
+        /* Optimization for actual physical printing */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .receipt-container {
+                width: 58mm;
+                box-shadow: none;
+                padding: 2mm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="receipt-container">
+    <!-- Brand / Company Name -->
+    <div class="header text-center">
+        <h1>Vichet GCT</h1>
+        <p class="bold">POS Ltd</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Contact Details Section -->
+    <div class="contact-info text-center">
+        <p class="bold">Contact Us</p>
+        <p>Address: Phnom Penh, Cambodia.</p>
+        <p>Email: limvichet917@gmail.com</p>
+        <p>Phone: +855 12 856 917</p>
+    </div>
+
+    <!-- Items Table -->
+    <table class="receipt-table">
+        <thead>
+            <tr>
+                <th style="text-align: left; width: 30%;">Iteam</th>
+                <th style="width: 10%;">QTY</th>
+                <th style="width: 20%;">Unit</th>
+                <th style="width: 10%;">Dis</th>
+                <th style="text-align: right; width: 30%;">Sub Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="text-align: left;">Mango</td>
+                <td class="text-center">20</td>
+                <td class="text-center">$ 100</td>
+                <td class="text-center">0</td>
+                <td class="text-right">$ 100</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Totals Area -->
+    <div class="totals-section">
+        <div class="totals-row">
+            <span style="width: auto; margin-right: 15px;">Tax</span>
+            <span>$ 100</span>
+        </div>
+        <div class="grand-total">
+            <span>Total</span>
+            <span>$ 100</span>
+        </div>
+    </div>
+
+    <!-- Footer Notice -->
+    <div class="footer">
+        <p class="text-center bold">** Thank you for visiting **</p>
+        <p class="text-center" style="margin-top: 3px;">The good which are subjcet to tax, prices inccludes tax</p>
+
+        <!-- Serial & Timestamp footer -->
+        <div class="serial-date">
+            <span>Serial: 1233647474646</span>
+            <span>24/12/2020 &nbsp; 00:45</span>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
